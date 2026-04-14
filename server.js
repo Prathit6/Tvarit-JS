@@ -1,17 +1,16 @@
-const Tvarit = require("./index")
+const Tvarit = require("./index");
+const path = require("node:path");
+
 const PORT = 4060;
 
+const server = new Tvarit(); // ✅ create first
 
-const server = new Tvarit();
-
-
+server.setBaseDir(path.join(__dirname, "public")); // ✅ then configure
 
 server.route("GET", "/", (req, res) => {
-  res.sendFile(".examples/public/index.html");
-})
-
-
+  res.sendFile("index.html");
+});
 
 server.listen(PORT, () => {
   console.log(`server started on ${PORT}`);
-})
+});

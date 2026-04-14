@@ -48,6 +48,46 @@ class Tvarit {
         fileStream.pipe(res);
 
       }
+
+
+      /*
+       *
+       *set the status code of resposnse 
+       * */
+
+      res.status = (code) => {
+        res.statusCode = code;
+        return res;
+      }
+
+      /*
+       *Send a json data back to the client 
+       *(for smalljson data ,less then the highWaterMark value of internl buffer stream)
+       *
+       * */
+
+      res.json = (data) => {
+        res.setHeader("Content-Type", "application/json");
+        res.end(JSON.stringify(data))
+      }
+
+      /*
+       *if the routes object does not have a key of req.method+req.url
+       *
+       * return 404
+       * */
+
+      if (!this.routes[req.method.toLowerCase() + req.url]) {
+        return res.status(404).json({
+          error: `can't ${req.method} ${req.url}`
+        });
+
+      }
+
+
+
+
+
       this.routes[req.method.toLowerCase() + req.url](req, res);
 
     })
